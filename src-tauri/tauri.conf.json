@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Notula",
+  "version": "0.1.0",
+  "identifier": "com.notula.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "Notula",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 840,
+        "minHeight": 560,
+        "resizable": true,
+        "center": true,
+        "theme": "Dark",
+        "backgroundColor": "#000000"
+      },
+      {
+        "label": "floating",
+        "create": false,
+        "title": "Notula — Merekam",
+        "url": "index.html#/floating",
+        "width": 360,
+        "height": 48,
+        "resizable": false,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false,
+        "theme": "Dark",
+        "backgroundColor": "#000000"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis",
+      "msi"
+    ],
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.ico"
+    ]
+  }
+}

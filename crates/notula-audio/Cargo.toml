@@ -1,0 +1,13 @@
+[package]
+name = "notula-audio"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+hound.workspace = true
+rtrb.workspace = true
+cpal.workspace = true
+tracing.workspace = true
+notula-store = { path = "../notula-store" }

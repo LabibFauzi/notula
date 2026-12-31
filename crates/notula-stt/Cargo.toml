@@ -1,0 +1,20 @@
+[package]
+name = "notula-stt"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = []
+whisper-native = ["dep:whisper-rs"]
+vulkan = ["whisper-native", "whisper-rs/vulkan"]
+cuda = ["whisper-native", "whisper-rs/cuda"]
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+hound.workspace = true
+notula-audio = { path = "../notula-audio" }
+notula-store = { path = "../notula-store" }
+whisper-rs = { version = "0.14", optional = true }

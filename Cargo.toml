@@ -1,0 +1,40 @@
+[workspace]
+resolver = "2"
+members = [
+    "src-tauri",
+    "crates/notula-audio",
+    "crates/notula-stt",
+    "crates/notula-llm",
+    "crates/notula-store",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+anyhow = "1.0"
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.44", features = ["full"] }
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.16", features = ["v4", "serde"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+hound = "3.5"
+rtrb = "0.3"
+rusqlite = { version = "0.34", features = ["bundled"] }
+keyring = { version = "3.6", features = ["windows-native"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "multipart", "rustls-tls"] }
+cpal = "0.15"
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# Mostly glue code: compile it in parallel so rebuilding the app stays quick.
+[profile.release.package.notula-app]
+codegen-units = 16
